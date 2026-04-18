@@ -1,1 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CajaPro POS</title>
+        <style>
+                body { font-family: Arial; text-align: center; background: #f4f4f4; }
+                        h1 { background: green; color: white; padding: 15px; }
+                                button {
+                                            padding: 15px;
+                                                        margin: 5px;
+                                                                    font-size: 16px;
+                                                                                background: orange;
+                                                                                            border: none;
+                                                                                                        border-radius: 8px;
+                                                                                                                }
+                                                                                                                        input {
+                                                                                                                                    padding: 10px;
+                                                                                                                                                margin: 5px;
+                                                                                                                                                        }
+                                                                                                                                                            </style>
+                                                                                                                                                            </head>
+                                                                                                                                                            <body>
 
+                                                                                                                                                            <h1>🛒 CajaPro POS</h1>
+
+                                                                                                                                                            <h3>Agregar Producto</h3>
+                                                                                                                                                            <input id="nombre" placeholder="Nombre">
+                                                                                                                                                            <input id="precio" type="number" placeholder="Precio">
+                                                                                                                                                            <button onclick="agregar()">Agregar</button>
+
+                                                                                                                                                            <h3>Productos</h3>
+                                                                                                                                                            <div id="productos"></div>
+
+                                                                                                                                                            <h2 id="total">Total: $0</h2>
+                                                                                                                                                            <button onclick="guardarVenta()">Guardar Venta</button>
+
+                                                                                                                                                            <script>
+                                                                                                                                                            let productos = [];
+                                                                                                                                                            let total = 0;
+
+                                                                                                                                                            function agregar(){
+                                                                                                                                                                let nombre = document.getElementById("nombre").value;
+                                                                                                                                                                    let precio = parseInt(document.getElementById("precio").value);
+
+                                                                                                                                                                        productos.push({nombre, precio});
+                                                                                                                                                                            mostrar();
+                                                                                                                                                                            }
+
+                                                                                                                                                                            function mostrar(){
+                                                                                                                                                                                let html = "";
+                                                                                                                                                                                    productos.forEach(p => {
+                                                                                                                                                                                            html += `<button onclick="vender(${p.precio})">${p.nombre} $${p.precio}</button>`;
+                                                                                                                                                                                                });
+                                                                                                                                                                                                    document.getElementById("productos").innerHTML = html;
+                                                                                                                                                                                                    }
+
+                                                                                                                                                                                                    function vender(precio){
+                                                                                                                                                                                                        total += precio;
+                                                                                                                                                                                                            document.getElementById("total").innerText = "Total: $" + total;
+                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                            function guardarVenta(){
+                                                                                                                                                                                                                let ventas = JSON.parse(localStorage.getItem("ventas")) || [];
+                                                                                                                                                                                                                    ventas.push({total, fecha: new Date()});
+                                                                                                                                                                                                                        localStorage.setItem("ventas", JSON.stringify(ventas));
+
+                                                                                                                                                                                                                            alert("Venta guardada");
+                                                                                                                                                                                                                                total = 0;
+                                                                                                                                                                                                                                    document.getElementById("total").innerText = "Total: $0";
+                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                                    </script>
+
+                                                                                                                                                                                                                                    </body>
+                                                                                                                                                                                                                                    </html>
